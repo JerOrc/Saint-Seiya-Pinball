@@ -91,3 +91,10 @@ autofire_coils:
   bumper_bottom:
     coil: c_bumper_bottom
     switch: s_bumper_bottom
+
+kickbacks:
+  left_kickback:
+    coil: c_kickback
+    switch: s_outlane_left
+    enable_events: ikki_lanes_lit_complete
+    # A FAIRE : disbale_events utile ? Tester voir si lorsque il est activé 1 fois il se désactive seul ?
