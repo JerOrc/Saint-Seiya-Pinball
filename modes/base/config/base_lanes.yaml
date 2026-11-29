@@ -93,3 +93,29 @@ event_player:
     - reset_athena_lanes
     - reset_ikki_lanes
   athena_lanes_lit_complete: pf_multiplier_is_lit
+
+show_player:
+  ikki_lanes_lit_complete:
+    phoenix_kickback_show:
+      priority: 200
+      show_tokens:
+        color1: FF8020
+        color2: yellow
+  kickback_left_kickback_fired:
+    phoenix_kickback_show:
+      action: stop
+
+shows:
+  phoenix_kickback_show:
+    - duration: 1s
+      lights:
+        led_ikki_i1: (color1)-f1000ms
+        led_ikki_k1: (color1)-f1000ms
+        led_ikki_k2: (color1)-f1000ms
+        led_ikki_i2: (color1)-f1000ms
+    - duration: 1s
+      lights:
+        led_ikki_i1: (color2)-f1000ms
+        led_ikki_k1: (color2)-f1000ms
+        led_ikki_k2: (color2)-f1000ms
+        led_ikki_i2: (color2)-f1000ms

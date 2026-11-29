@@ -100,6 +100,13 @@ shows:
       lights:
         (led):
           color: (color2)
+  fade_in_out_show:
+    - duration: 1s
+      lights:
+        (led): (color)-f1000ms
+    - duration: 1s
+      lights:
+        (led): off-f1000ms
 
 
 sound_player:
