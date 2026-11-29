@@ -3,61 +3,93 @@
 shots:
   outlane_left:
     switch: s_outlane_left
-    reset_events: reset_lanes
     profile: color_profile
     show_tokens:
       led: led_outlane_left
       color: FD5DA8
   inlane_left:
     switch: s_inlane_left
-    reset_events: reset_lanes
     profile: color_profile
     show_tokens:
       led: led_inlane_left
       color: FD5DA8
   dragon_lane_left:
     switch: s_dragon_lane_left
-    reset_events: reset_lanes
     profile: color_profile
     show_tokens:
       led: led_dragon_lane_left
       color: FD5DA8
   dragon_lane_right:
     switch: s_dragon_lane_right
-    reset_events: reset_lanes
     profile: color_profile
     show_tokens:
       led: led_dragon_lane_right
       color: FD5DA8
   inlane_right:
     switch: s_inlane_right
-    reset_events: reset_lanes
     profile: color_profile
     show_tokens:
       led: led_inlane_right
       color: FD5DA8
   outlane_right:
     switch: s_outlane_right
-    reset_events: reset_lanes
     profile: color_profile
     show_tokens:
       led: led_outlane_right
       color: FD5DA8
+  outlane_left_i:
+    switch: s_outlane_left
+    profile: color_profile
+    show_tokens:
+      led: led_ikki_i1
+      color: yellow
+  inlane_left_k:
+    switch: s_inlane_left
+    profile: color_profile
+    show_tokens:
+      led: led_ikki_k1
+      color: yellow
+  inlane_right_k:
+    switch: s_inlane_right
+    profile: color_profile
+    show_tokens:
+      led: led_ikki_k2
+      color: yellow
+  outlane_right_i:
+    switch: s_outlane_right
+    profile: color_profile
+    show_tokens:
+      led: led_ikki_i2
+      color: yellow
 
 shot_groups:
-  bm_lanes:
+  athena_lanes:
     shots: outlane_left, inlane_left, dragon_lane_left, dragon_lane_right, inlane_right, outlane_right
     reset_events:
-      bm_lanes_lit_complete: 1s
+      athena_lanes_lit_complete: 1s
+      reset_athena_lanes: 0
     rotate_right_events: s_flipper_right_active
+  ikki_lanes:
+    shots: outlane_left_i, inlane_left_k, inlane_right_k, outlane_right_i
+    reset_events:
+      kickback_left_kickback_fired: 1s
+      reset_ikki_lanes: 0
+    rotate_left_events: s_flipper_left_active
 
 variable_player:
-  bm_lanes_hit:
+  mode_base_started{not is_extra_ball}:
+    kickback_phoenix:
+      int: 0
+      action: set
+  athena_lanes_hit:
     score: 200 * current_player.pf_multiplier
-  bm_lanes_lit_complete:
-    score: 100_000 * current_player.pf_multiplier
-
+  athena_lanes_lit_complete:
+    score: 1_000 * current_player.pf_multiplier
+  kickback_left_kickback_fired:
+    score: 1_000 * current_player.pf_multiplier
 
 event_player:
-  ball_will_end{current_player.extra_balls==0}: reset_lanes
-  bm_lanes_lit_complete: pf_multiplier_is_lit
+  ball_will_end{current_player.extra_balls==0}:
+    - reset_athena_lanes
+    - reset_ikki_lanes
+  athena_lanes_lit_complete: pf_multiplier_is_lit
