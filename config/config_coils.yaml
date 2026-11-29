@@ -97,4 +97,4 @@ kickbacks:
     coil: c_kickback
     switch: s_outlane_left
     enable_events: ikki_lanes_lit_complete
-    # A FAIRE : disbale_events utile ? Tester voir si lorsque il est activé 1 fois il se désactive seul ?
+    disable_events: kickback_left_kickback_fired, ball_will_end, service_mode_entered
