@@ -1,6 +1,12 @@
 #config_version=6
 
 lights:
+  led_fire:
+    number:
+    platform: virtual
+    subtype: led
+    type: grb
+
   # Lanes
   led_dragon_lane_left:
     number:
