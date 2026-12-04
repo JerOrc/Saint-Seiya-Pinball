@@ -232,7 +232,7 @@ slide_player:
       action: method
       method: log_text
       tokens:
-        text: = "Playfield multiplier is lit"
+        text: Playfield multiplier is lit
   activate_pf_multiplier_shot_hit:
     log:
       action: method
@@ -241,16 +241,17 @@ slide_player:
         text: = "PLAYFIELD MULTIPLIER X" + [missions_pf_multiplier]
         background: black
         style: earthquake
-  kickback_left_kickback_fired:
+  kickback_available:
     log:
       action: method
       method: log_text
       tokens:
-        text: = "Kickback du Phoenix"
-        background: red
+        text: FIRE to use Phoenix kickback !
+        background: black
+        style: earthquake
   ikki_lanes_lit_complete:
     log:
       action: method
       method: log_text
       tokens:
-        text: = "Left kickback is lit"
+        text: Phoenix kickback is lit

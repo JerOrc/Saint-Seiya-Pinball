@@ -67,13 +67,13 @@ shot_groups:
     shots: outlane_left, inlane_left, dragon_lane_left, dragon_lane_right, inlane_right, outlane_right
     reset_events:
       athena_lanes_lit_complete: 1s
-      reset_athena_lanes: 0
+      reset_lanes: 0
     rotate_right_events: s_flipper_right_active
   ikki_lanes:
     shots: outlane_left_i, inlane_left_k, inlane_right_k, outlane_right_i
     reset_events:
       kickback_left_kickback_fired: 1s
-      reset_ikki_lanes: 0
+      reset_lanes: 0
     rotate_left_events: s_flipper_left_active
 
 variable_player:
@@ -89,33 +89,69 @@ variable_player:
     score: 1_000 * current_player.pf_multiplier
 
 event_player:
-  ball_will_end{current_player.extra_balls==0}:
-    - reset_athena_lanes
-    - reset_ikki_lanes
+  ball_will_end{current_player.extra_balls==0}: reset_lanes
   athena_lanes_lit_complete: pf_multiplier_is_lit
 
 show_player:
   ikki_lanes_lit_complete:
-    phoenix_kickback_show:
+    phoenix_kickback_available_show:
       priority: 200
       show_tokens:
         color1: FF8020
         color2: yellow
+  kickback_available:
+    phoenix_kickback_available_show:
+      action: stop
+    phoenix_kickback_show:
+      priority: 200
+      show_tokens:
+        color: green
   kickback_left_kickback_fired:
+    phoenix_kickback_show:
+      action: stop
+  reset_lanes:
+    phoenix_kickback_available_show:
+      action: stop
     phoenix_kickback_show:
       action: stop
 
 shows:
-  phoenix_kickback_show:
+  phoenix_kickback_available_show:
     - duration: 1s
       lights:
         led_ikki_i1: (color1)-f1000ms
         led_ikki_k1: (color1)-f1000ms
         led_ikki_k2: (color1)-f1000ms
         led_ikki_i2: (color1)-f1000ms
+        led_fire: (color1)-f1000ms
     - duration: 1s
       lights:
         led_ikki_i1: (color2)-f1000ms
         led_ikki_k1: (color2)-f1000ms
         led_ikki_k2: (color2)-f1000ms
         led_ikki_i2: (color2)-f1000ms
+        led_fire: (color2)-f1000ms
+  phoenix_kickback_show:
+    - duration: 100ms
+      lights:
+        led_ikki_i1: (color)
+        led_ikki_k1: (color)
+        led_ikki_k2: (color)
+        led_ikki_i2: (color)
+        led_fire: (color)
+    - duration: 100ms
+      lights:
+        led_ikki_i1: black
+        led_ikki_k1: black
+        led_ikki_k2: black
+        led_ikki_i2: black
+        led_fire: black
+
+sequences:
+  kickback_sequence:
+    events:
+      - ikki_lanes_lit_complete
+      - s_outlane_left_active
+    persist_state: false
+    disable_on_complete: false
+    events_when_complete: kickback_available
