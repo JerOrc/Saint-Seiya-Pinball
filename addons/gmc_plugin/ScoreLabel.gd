@@ -1,7 +1,14 @@
 @tool
 extends MPFVariable
 
-# TODO 
-# utiliser un setget https://www.youtube.com/watch?v=fG_6LRTcSnE
-# possibilité d'écraser une méthode parente en nommant la fonction de la même 
-# manière et en appelant à l'intérieur la fontion parente : super(arg)   
+var score_value:int = 0
+  
+func update_text(value) -> void:
+  if value == 0:
+    self.text = "00"
+  else: #Scroll into score 
+    for i in range(score_value, value + 1, 100):
+      self.text = MPF.util.comma_sep(i)
+      await get_tree().create_timer(0.01).timeout
+  score_value = value 
+  

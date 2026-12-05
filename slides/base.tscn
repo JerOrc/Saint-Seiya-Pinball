@@ -54,25 +54,10 @@ theme_override_fonts/font = ExtResource("3_iv3o2")
 theme_override_font_sizes/font_size = 16
 text = "1,234,567"
 horizontal_alignment = 1
-script = ExtResource("3_l15x2")
+script = ExtResource("5_smx5b")
 variable_name = "score"
 comma_separate = true
 min_digits = 2
-
-[node name="Label_score" type="Label" parent="zedmd"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.929412, 0.796078, 0.0666667, 1)
-theme_override_fonts/font = ExtResource("3_iv3o2")
-theme_override_font_sizes/font_size = 16
-text = "1,234,567"
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("5_smx5b")
 metadata/_custom_type_script = "uid://b7ex2aulxr648"
 
 [node name="player_score1" type="Label" parent="zedmd"]
