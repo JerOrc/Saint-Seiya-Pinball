@@ -90,6 +90,11 @@ light:
   led_dragon_lane_right:
     x: 0.7861915367483296
     y: 0.19438399780766435
+  led_fire:
+    rotation: 90
+    shape: RECTANGLE
+    x: 0.7491834909878111
+    y: 0.940279542566709
   led_gold_saint_1:
     x: 0.5531082429230577
     y: 0.6565656565656566
@@ -405,6 +410,11 @@ switch:
     shape: RECTANGLE
     x: 0.7807755659089839
     y: 0.21982210927573062
+  s_fire:
+    shape: SQUARE
+    size: 0.04
+    x: 0.7491834909878111
+    y: 0.9593392630241424
   s_flipper_left:
     rotation: 120
     shape: RECTANGLE

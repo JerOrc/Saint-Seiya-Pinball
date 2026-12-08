@@ -13,6 +13,9 @@ switches:
     number:
     tags: start
     platform: virtual
+  s_fire:
+    number:
+    platform: virtual
 
 # Trough Switches
   s_plunger_lane:

@@ -91,3 +91,13 @@ autofire_coils:
   bumper_bottom:
     coil: c_bumper_bottom
     switch: s_bumper_bottom
+
+kickbacks:
+  left_kickback:
+    coil: c_kickback
+    switch: s_fire # Manual kickback
+    enable_events: kickback_available
+    disable_events:
+      - kickback_left_kickback_fired  #In order to allow to try more fires you can set it to something like "kickback_left_kickback_fired:1s"
+      - ball_will_end{current_player.extra_balls==0}
+      - service_mode_entered
