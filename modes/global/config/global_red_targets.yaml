@@ -69,11 +69,11 @@ shot_groups:
 
 variable_player:
   red_targets_group_hit:
-    score: 1_000 * current_player.pf_multiplier
+    score: 250 * current_player.pf_multiplier
   red_targets_group_lit_complete:
-    score: 100_000 * current_player.pf_multiplier
+    score: 3_000 * current_player.pf_multiplier
   mystery_award_smallpoints_event:
-    score: 10_000 * device.timers.random_smallpoints.ticks
+    score: 4_000 * device.timers.random_smallpoints.ticks
   mystery_award_bigpoints_event:
     score: 100_000
   mystery_award_30s_playfield_5x_event.1:
