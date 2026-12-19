@@ -255,3 +255,51 @@ slide_player:
       method: log_text
       tokens:
         text: Phoenix kickback is lit
+  mystery_award_multiball_event:
+    log:
+      action: method
+      method: log_text
+      tokens:
+        text: "2 balls instant Multiball"
+  mystery_award_smallpoints_event:
+    log:
+      action: method
+      method: log_text
+      tokens:
+        text: 'Small points'
+  mystery_award_bigpoints_event:
+    log:
+      action: method
+      method: log_text
+      tokens:
+        text: 'Big points'
+  mystery_award_end_saint_event:
+    log:
+      action: method
+      method: log_text
+      tokens:
+        text: 'Instant completion of the battle'
+  mystery_award_30s_playfield_5x_event:
+    log:
+      action: method
+      method: log_text
+      tokens:
+        text: '30s pf multiplier 5x'
+  mystery_award_bonus_increment_event:
+    log:
+      action: method
+      method: log_text
+      tokens:
+        text: 'Bonus multiplier increased'
+  mystery_award_extraball_event:
+    log:
+      action: method
+      method: log_text
+      tokens:
+        text: 'Mystery extraball !'
+  mystery_award_ballsave_event:
+    log:
+      action: method
+      method: log_text
+      tokens:
+        text: 'Ball save 20s'
