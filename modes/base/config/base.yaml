@@ -22,7 +22,6 @@ config:
   - base_log.yaml
   - base_pf_multiplier.yaml
   - base_ramps_combo.yaml
-  - base_red_targets.yaml
   - base_shot_profiles.yaml
 
 event_player:
