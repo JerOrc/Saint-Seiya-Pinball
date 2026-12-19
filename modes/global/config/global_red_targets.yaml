@@ -73,7 +73,7 @@ variable_player:
   red_targets_group_lit_complete:
     score: 3_000 * current_player.pf_multiplier
   mystery_award_smallpoints_event:
-    score: 4_000 * device.timers.random_smallpoints.ticks
+    score: 10_000 * device.timers.random_smallpoints.ticks
   mystery_award_bigpoints_event:
     score: 100_000
   mystery_award_30s_playfield_5x_event.1:
@@ -108,11 +108,11 @@ ball_holds:
 random_event_player:
   ball_hold_mystery_scoop_held_ball:
     events:
-      mystery_award_multiball_event: 10 #numbers show probability of event
-      mystery_award_smallpoints_event: 20
-      mystery_award_bigpoints_event: 20
+      mystery_award_smallpoints_event: 15
+      mystery_award_bigpoints_event: 15
       mystery_award_end_saint_event_lit: 10
-      mystery_award_30s_playfield_5x_event_lit: 10
+      mystery_award_30s_playfield_5x_event: 20
+      mystery_award_multiball_event: 10
       mystery_award_bonus_increment_event: 10
       mystery_award_extraball_event_lit: 10
       mystery_award_ballsave_event: 10
@@ -122,8 +122,6 @@ event_player:
   mystery_award_event: end_mystery|1s  #  slide_mystery_removed: end_mystery
   mystery_award_end_saint_event_lit{current_player.saint_battle_active == 0}: mystery_award_multiball_event
   mystery_award_end_saint_event_lit{current_player.saint_battle_active == 1}: mystery_award_end_saint_event, stop_mode_gold_saint
-  mystery_award_30s_playfield_5x_event_lit{current_player.pf_multiplier == 5}: mystery_award_bigpoints_event
-  mystery_award_30s_playfield_5x_event_lit{current_player.pf_multiplier < 5}: mystery_award_30s_playfield_5x_event
   extra_ball_mystery_extraball_award_disabled: mystery_award_multiball_event
   extra_ball_mystery_extraball_awarded: mystery_award_extraball_event
 
@@ -136,58 +134,6 @@ sequences:
     disable_on_complete: false
     events_when_complete: mystery_award_event
 
-
-slide_player:
-  mystery_award_multiball_event:
-    log:
-      action: method
-      method: log_text
-      tokens:
-        text: "2 balls instant Multiball"
-  mystery_award_smallpoints_event:
-    log:
-      action: method
-      method: log_text
-      tokens:
-        text: 'Small points'
-  mystery_award_bigpoints_event:
-    log:
-      action: method
-      method: log_text
-      tokens:
-        text: 'Big points'
-  mystery_award_end_saint_event:
-    log:
-      action: method
-      method: log_text
-      tokens:
-        text: 'Instant completion of the battle'
-  mystery_award_30s_playfield_5x_event:
-    log:
-      action: method
-      method: log_text
-      tokens:
-        text: '30s pf multiplier 5x'
-  mystery_award_bonus_increment_event:
-    log:
-      action: method
-      method: log_text
-      tokens:
-        text: 'Bonus multiplier increased'
-  mystery_award_extraball_event:
-    log:
-      action: method
-      method: log_text
-      tokens:
-        text: 'Mystery extraball !'
-  mystery_award_ballsave_event:
-    log:
-      action: method
-      method: log_text
-      tokens:
-        text: 'Ball save 20s'
-
-
 multiballs:
   mystery_multiball:
     ball_count: 2
@@ -199,7 +145,7 @@ timers:
     start_running: false
     tick_interval: 400ms
     start_value: 1
-    end_value: 8
+    end_value: 9
     restart_on_complete: true
     control_events:
       - event: red_targets_group_lit_complete
@@ -217,3 +163,12 @@ timers:
     control_events:
       - event: mystery_award_30s_playfield_5x_event
         action: restart
+
+show_player:
+  timer_playfield_5x_started:
+    pf_multiplier_active:
+      start_running: true
+      speed: 50
+  timer_playfield_5x_complete:
+    pf_multiplier_active:
+      action: stop
